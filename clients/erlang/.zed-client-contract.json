@@ -1,0 +1,10 @@
+{
+  "apiSurface": "clients/api-surface.json",
+  "apiSurfaceSha256": "b6083b97e376e8a21872c72b0f99e2ff40f9202fd411ac734f342e28f0fa0ecd",
+  "coordinate": "fiducia-cloud/fiducia-clients",
+  "runtime": "erlang",
+  "schemaId": "https://zpkg.tech/schemas/client-api.schema.json",
+  "schemaVersion": 1,
+  "target": "erlang",
+  "zedTarget": "erlang"
+}
