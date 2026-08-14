@@ -1,0 +1,343 @@
+{
+  "$schema": "./client-api.schema.json",
+  "package": {
+    "coordinate": "fiducia-cloud/fiducia-clients",
+    "description": "Canonical polyglot API contract for fiducia-cloud/fiducia-clients.",
+    "namespace": "Fiducia"
+  },
+  "schemaVersion": 1,
+  "symbols": [
+    {
+      "definition": {
+        "fields": [
+          {
+            "name": "baseUrl",
+            "readonly": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "visibility": "public"
+          },
+          {
+            "name": "bearerToken",
+            "readonly": true,
+            "type": {
+              "item": {
+                "kind": "primitive",
+                "name": "string"
+              },
+              "kind": "optional"
+            },
+            "visibility": "public"
+          }
+        ],
+        "kind": "object"
+      },
+      "description": "Portable client construction options.",
+      "kind": "type",
+      "name": "FiduciaClientOptions",
+      "visibility": "public"
+    },
+    {
+      "definition": {
+        "fields": [
+          {
+            "name": "requestId",
+            "readonly": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "visibility": "private"
+          }
+        ],
+        "kind": "object"
+      },
+      "description": "Internal request correlation state.",
+      "kind": "type",
+      "name": "_FiduciaRequestContext",
+      "visibility": "private"
+    },
+    {
+      "description": "Transport abstraction implemented by runtime adapters.",
+      "kind": "interface",
+      "methods": [
+        {
+          "async": true,
+          "name": "send",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            },
+            {
+              "name": "body",
+              "type": {
+                "item": {
+                  "kind": "primitive",
+                  "name": "bytes"
+                },
+                "kind": "optional"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "FiduciaClientError"
+            }
+          ],
+          "visibility": "public"
+        }
+      ],
+      "name": "FiduciaTransport",
+      "visibility": "public"
+    },
+    {
+      "description": "Internal telemetry sink.",
+      "kind": "interface",
+      "methods": [
+        {
+          "async": false,
+          "name": "record",
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "void"
+          },
+          "static": false,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "name": "_FiduciaTelemetrySink",
+      "visibility": "private"
+    },
+    {
+      "definition": {
+        "kind": "enum",
+        "values": [
+          "InvalidConfiguration",
+          "TransportFailure",
+          "Unauthorized",
+          "UnexpectedResponse"
+        ]
+      },
+      "description": "Stable cross-runtime error categories.",
+      "kind": "type",
+      "name": "FiduciaClientError",
+      "visibility": "public"
+    },
+    {
+      "constructors": [
+        {
+          "async": false,
+          "name": "new",
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "kind": "named",
+                "name": "FiduciaClientOptions"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "named",
+            "name": "FiduciaClient"
+          },
+          "static": true,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "FiduciaClientError"
+            }
+          ],
+          "visibility": "public"
+        }
+      ],
+      "description": "Standard public client entry point.",
+      "fields": [
+        {
+          "name": "options",
+          "readonly": true,
+          "type": {
+            "kind": "named",
+            "name": "FiduciaClientOptions"
+          },
+          "visibility": "private"
+        }
+      ],
+      "implements": [],
+      "kind": "class",
+      "methods": [
+        {
+          "async": true,
+          "name": "health",
+          "parameters": [],
+          "returns": {
+            "kind": "primitive",
+            "name": "boolean"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "FiduciaClientError"
+            }
+          ],
+          "visibility": "public"
+        },
+        {
+          "async": true,
+          "name": "_request",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            },
+            {
+              "name": "context",
+              "type": {
+                "kind": "named",
+                "name": "_FiduciaRequestContext"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "FiduciaClientError"
+            }
+          ],
+          "visibility": "private"
+        }
+      ],
+      "name": "FiduciaClient",
+      "visibility": "public"
+    },
+    {
+      "constructors": [
+        {
+          "async": false,
+          "name": "new",
+          "parameters": [],
+          "returns": {
+            "kind": "named",
+            "name": "_FiduciaRequestBuilder"
+          },
+          "static": true,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "description": "Internal request builder.",
+      "fields": [],
+      "implements": [],
+      "kind": "class",
+      "methods": [
+        {
+          "async": false,
+          "name": "build",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "name": "_FiduciaRequestBuilder",
+      "visibility": "private"
+    },
+    {
+      "async": false,
+      "description": "Construct the standard client entry point.",
+      "kind": "function",
+      "name": "createFiduciaClient",
+      "parameters": [
+        {
+          "name": "options",
+          "type": {
+            "kind": "named",
+            "name": "FiduciaClientOptions"
+          }
+        }
+      ],
+      "returns": {
+        "kind": "named",
+        "name": "FiduciaClient"
+      },
+      "static": true,
+      "throws": [
+        {
+          "kind": "named",
+          "name": "FiduciaClientError"
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "async": false,
+      "description": "Normalize a base URL without network access.",
+      "kind": "function",
+      "name": "_normalizeFiduciaBaseUrl",
+      "parameters": [
+        {
+          "name": "baseUrl",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "returns": {
+        "kind": "primitive",
+        "name": "string"
+      },
+      "static": true,
+      "throws": [
+        {
+          "kind": "named",
+          "name": "FiduciaClientError"
+        }
+      ],
+      "visibility": "private"
+    }
+  ]
+}
